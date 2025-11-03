@@ -1,0 +1,14 @@
+name: Daily Sync
+on:
+  schedule:
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel Deploy
+        run: |
+          curl -X POST "https://api.vercel.com/v1/integrations/deploy/${{ secrets.VERCEL_TOKEN }}" \
+          -H "Authorization: Bearer ${{ secrets.VERCEL_TOKEN }}"
